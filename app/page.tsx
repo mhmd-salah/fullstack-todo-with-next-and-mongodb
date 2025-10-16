@@ -1,19 +1,17 @@
 import { getTodoListAction } from "@/actions/todos.actions";
 import AddTodoForm from "@/components/AddTodoForm";
 import { ModeToggle } from "@/components/ModeToggle";
-import TodoTable from "@/components/TodoTable";
+import TodosTable from "@/components/TodosTable";
 
 const Home = async () => {
-  const todos = await getTodoListAction();
+  const todosList = await getTodoListAction();
   return (
-    <main className="container px-20 mx-auto px-12  min-h-screen flex flex-col">
-      <ModeToggle />
-      97
-      {todos.map((todo) => (
-        <li key={todo.id}>{todo.title}</li>
-      ))}
-      <AddTodoForm />
-      <TodoTable />
+    <main className="container px-20 mx-auto px-12  min-h-screen flex flex-col mt-13">
+      <div className="flex justify-between align-center">
+        <AddTodoForm />
+        <ModeToggle />
+      </div>
+      <TodosTable todos={todosList} />
     </main>
   );
 };

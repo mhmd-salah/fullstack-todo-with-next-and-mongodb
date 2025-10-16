@@ -9,7 +9,9 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Button } from "./ui/button";
-import { Pen, Trash } from "lucide-react";
+import {  BadgeCheckIcon, BadgeX, BadgeXIcon, Pen, Trash } from "lucide-react";
+import { ITodo } from "@/interfaces";
+import { Badge } from "./ui/badge";
 
 const invoices = [
   {
@@ -56,9 +58,9 @@ const invoices = [
   },
 ];
 
-export default function TodoTable() {
+export default function TodosTable({ todos }: { todos: ITodo[] }) {
   return (
-    <Table>
+    <Table className="mt-5">
       <TableCaption>A list of your recent Todo.</TableCaption>
       <TableHeader>
         <TableRow>
@@ -70,18 +72,36 @@ export default function TodoTable() {
         </TableRow>
       </TableHeader>
       <TableBody>
-        {invoices.map((invoice) => (
-          <TableRow key={invoice.invoice}>
-            <TableCell className="font-medium">23412341</TableCell>
-            <TableCell>Learn Html</TableCell>
-            <TableCell>Learn Html body</TableCell>
-            <TableCell>completed</TableCell>
+        {todos.map((todo) => (
+          <TableRow key={todo.id}>
+            <TableCell className="font-medium">{todo.id}</TableCell>
+            <TableCell>{todo.title}</TableCell>
+            <TableCell>{todo.body}</TableCell>
+            <TableCell>
+              {todo.complete ? (
+                <Badge
+                  variant={"secondary"}
+                  className="bg-blue-500 text-white dark:bg-blue-600"
+                >
+                  <BadgeCheckIcon/>
+                  Completed
+                </Badge>
+              ) : (
+                <Badge
+                  variant={"secondary"}
+                >
+                  <BadgeX />
+                  
+                  Not completed
+                </Badge>
+              )}
+            </TableCell>
             <TableCell className="flex items-center justify-end space-x-2">
               <Button size={"icon"}>
-                <Pen size={16}/>
+                <Pen size={16} />
               </Button>
               <Button size={"icon"} variant={"destructive"}>
-                <Trash/>
+                <Trash />
               </Button>
             </TableCell>
           </TableRow>
