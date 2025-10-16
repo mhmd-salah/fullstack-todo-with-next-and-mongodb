@@ -15,6 +15,7 @@ export const todoFormSchema = z.object({
       message: "body must be at least 80 character",
     })
     .optional(),
+  completed:z.boolean()
 });
 
 export type todoFormValues = z.infer<typeof todoFormSchema>;

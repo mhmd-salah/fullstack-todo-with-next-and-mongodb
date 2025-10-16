@@ -30,18 +30,24 @@ import { Plus } from "lucide-react";
 import { todoFormSchema, todoFormValues } from "@/schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { createTodoAction } from "@/actions/todos.actions";
+import { Checkbox } from "./ui/checkbox";
 
 const AddTodoForm = () => {
   const form = useForm<todoFormValues>({
     resolver: zodResolver(todoFormSchema),
     defaultValues: {
       title: "default title",
+      completed: false,
     },
     mode: "onChange",
   });
   const onSubmit = async (data: todoFormValues) => {
     console.log(data);
-    await createTodoAction({ title: data.title, body: data.body });
+    await createTodoAction({
+      title: data.title,
+      body: data.body,
+      completed: data.completed,
+    });
   };
   return (
     <Dialog>
@@ -100,6 +106,29 @@ const AddTodoForm = () => {
                       <FormDescription>
                         You can <span>@mention</span> other users and
                         organizations to link to them.
+                      </FormDescription>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="completed"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Completed</FormLabel>
+                      <FormControl>
+                        <Checkbox
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormDescription>
+                        This is your public display name. It can be your real
+                        name or a pseudonym. You can only change this once every
+                        30 days.
                       </FormDescription>
                       <FormMessage />
                     </FormItem>
